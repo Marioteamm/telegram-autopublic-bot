@@ -10,6 +10,7 @@ from aiogram import Bot
 from app.container import reset_container
 from app.services.profile_service import ProfileService
 from app.storage.json_repository import JsonStorageRepository
+from tests.constants import FAKE_BOT_TOKEN
 
 
 @pytest.fixture
@@ -47,7 +48,7 @@ def profile_service(tmp_path: Path) -> ProfileService:
 
 
 def test_channel_taken_for_other_user(profile_service: ProfileService) -> None:
-    bot = Bot(token="123456789:AAHtesttesttesttesttesttesttesttest")
+    bot = Bot(token=FAKE_BOT_TOKEN)
     assert profile_service.channel_taken(-100111, except_user_id=100, bot=bot) is False
     assert profile_service.channel_taken(-100111, except_user_id=200, bot=bot) is True
     assert profile_service.find_user_by_channel(-100111, bot) == 100

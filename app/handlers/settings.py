@@ -191,7 +191,7 @@ async def cb_action(query: types.CallbackQuery, state: FSMContext) -> None:
         nown = len(child_service.get_owned(uid))
         await msg.answer(
             f"Зараз підключено ваших ботів: <b>{nown}/{MAX_CHILD_BOTS_PER_USER}</b>.\n\n"
-            "Надішліть <b>токен бота</b> від @BotFather (вигляд: <code>123456789:AAH...</code>).\n\n"
+            "Надішліть <b>токен бота</b> від @BotFather (формат: <code>your_bot_id:your_secret</code>).\n\n"
             "Окремий профіль для цього бота; рядок <b>DEV: DeepLish</b> лише в "
             "<b>головному меню</b> дочірнього бота.\n\n"
             "<i>Токен — як пароль: не публікуйте його.</i>\n\n"

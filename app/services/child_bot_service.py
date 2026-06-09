@@ -98,7 +98,7 @@ class ChildBotService:
             return (
                 False,
                 "Невірний формат токену. Потрібен рядок від @BotFather на кшталт "
-                "<code>123456789:AAH...</code>",
+                "<code>your_bot_id:your_secret</code>",
             )
         if token == MAIN_BOT_TOKEN:
             return False, "Це токен основного бота — його не додають окремо."

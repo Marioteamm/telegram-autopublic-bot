@@ -11,6 +11,7 @@ from app.config import SUPER_ADMIN_IDS
 from app.container import reset_container
 from app.services.profile_service import ProfileService
 from app.storage.json_repository import JsonStorageRepository
+from tests.constants import FAKE_BOT_TOKEN
 
 
 @pytest.fixture
@@ -35,7 +36,7 @@ def profile_service(tmp_path: Path) -> ProfileService:
 
 @pytest.fixture
 def bot() -> Bot:
-    return Bot(token="123456789:AAHtesttesttesttesttesttesttesttest")
+    return Bot(token=FAKE_BOT_TOKEN)
 
 
 def test_ensure_user_registered_adds_registered_not_admin(

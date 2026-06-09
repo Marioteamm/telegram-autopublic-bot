@@ -122,7 +122,7 @@ async def process_own_bot_token(message: types.Message, state: FSMContext) -> No
     if not BOTFATHER_TOKEN_RE.match(token):
         await message.answer(
             "Схоже, це не токен від BotFather. Потрібен рядок на кшталт "
-            "<code>123456789:AAH...</code> або /cancel",
+            "<code>your_bot_id:your_secret</code> або /cancel",
             parse_mode="HTML",
         )
         return
